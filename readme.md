@@ -1,4 +1,4 @@
-![alt text](Vehicle_Rental_System.png)
+![alt text](Vehicle_Rental_System_Backend.png)
 
 
 ## Query 1: JOIN.   
@@ -21,7 +21,8 @@ Booking is the junction table here which connecting both users and vehicles tabl
 For the second join which is users with vehicle I joined them based on where vehicle id on booking table (foreign key) = vehicle id on vehicle table(primary key). this one many to one relation which goes from booking ----> vehicles.
 
 
-## Query 2  
+## Query 2: EXISTS
+  
 <b>Requirement:</b> Find all vehicles that have never been booked.
 
 
@@ -34,7 +35,8 @@ select * from vehicles where not exists (select 1 from bookings where vehicles.v
 I am selecting all from vehicle table where vehicle id from vehicles table doesn't exists using exists keyword to match it with the  vehicle id from bookings table so that I can get the vehicles which never been booked.
 
 
-## Query 3
+## Query 3: WHERE
+
 
 <b>Requirement:</b> Retrieve all available vehicles of a specific type (e.g. cars).
 
@@ -48,7 +50,8 @@ select * from vehicles where vehicles.type = 'car' and vehicles.status = 'availa
 Here I am selecting all from vehicles table and setting the condition by using where keyword to type = car and status = available so that I can get only the type of vehicle which is a "car" and also it is "available".
 
 
-## Query 4
+## Query 4: GROUP BY and HAVING
+
 
 <b>Requirement:</b> Requirement: Find the total number of bookings for each vehicle and display only those vehicles that have more than 2 bookings.
 
@@ -62,4 +65,7 @@ from vehicles
 
 ```
 
-Here I am selecting name of the vehicle, counting all rows in the vehicle table to find out the total number of vehicles then joining the vehicle table with bookings table so that i can check how many vehicles have been booked and stored in the booking table based on joining table vehicles.vehicle_id = bookings.vehicle_id, lastly using the clause in having count(*) > 2 I am returning all the vehicles that have been booked more the 2 times.
+By performing inner join between vehicles and booking table on the condition of vehicles table's vehicle id = bookings table's vehicle id to get all the vehicle information  only  which vehicle's had been booked before.
+
+Then counting all rows in the join table of vehicles and booking combined using count(*) , grouping them by vehicle name to aggregate all the data under one vehicle and set the condition using having to get the vehicles which has more than 2 bookings using count all greater than 2.
+
