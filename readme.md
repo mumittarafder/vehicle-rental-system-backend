@@ -25,7 +25,7 @@ For the second join which is users with vehicle I joined them based on where veh
 <b>Requirement:</b> Find all vehicles that have never been booked.
 
 
-```
+```sql
 select * from vehicles where not exists (select 1 from bookings where vehicles.vehicle_id = bookings.vehicle_id);
 ```
 
@@ -39,7 +39,7 @@ I am selecting all from vehicle table where vehicle id from vehicles table doesn
 <b>Requirement:</b> Retrieve all available vehicles of a specific type (e.g. cars).
 
 
-```
+```sql
 select * from vehicles where vehicles.type = 'car' and vehicles.status = 'available';
 ```
 
@@ -54,7 +54,7 @@ Here I am selecting all from vehicles table and setting the condition by using w
 
 
 
-```
+```sql
 select vehicles.name as vehicle_name, count(*) as total_bookings 
 from vehicles 
   join bookings on vehicles.vehicle_id = bookings.vehicle_id 
